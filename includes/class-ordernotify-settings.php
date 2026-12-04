@@ -48,8 +48,8 @@ class OrderPing_Settings {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'wp_ajax_ordernotify_test_email', array( $this, 'ajax_test_email' ) );
-		add_action( 'wp_ajax_ordernotify_test_telegram', array( $this, 'ajax_test_telegram' ) );
-		add_action( 'wp_ajax_ordernotify_test_whatsapp', array( $this, 'ajax_test_whatsapp' ) );
+		// Telegram / WhatsApp test sends are Pro features: the free
+		// build registers no AJAX handlers for them.
 	}
 
 	/**
@@ -319,29 +319,23 @@ class OrderPing_Settings {
 		add_settings_field( 'ordernotify_test_email', __( 'Test email', 'bundlewp-order-alerts' ), array( $this, 'field_test_button' ), 'ordernotify_tab_smtp', 'ordernotify_section_smtp', array( 'action' => 'email', 'label' => __( 'Send test email', 'bundlewp-order-alerts' ) ) );
 
 		// --- Telegram section (tab: Telegram) ---------------------------------
+		// Pro feature: the tab stays visible, but instead of credential
+		// fields it shows a locked panel that points to the Pro plan.
 		add_settings_section(
 			'ordernotify_section_telegram',
-			__( 'Telegram', 'bundlewp-order-alerts' ),
-			array( $this, 'section_telegram_intro' ),
+			__( 'Telegram — Pro feature', 'bundlewp-order-alerts' ),
+			array( $this, 'section_pro_telegram' ),
 			'ordernotify_tab_telegram'
 		);
-		add_settings_field( 'telegram_enabled', __( 'Telegram notifications', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_telegram', 'ordernotify_section_telegram', array( 'key' => 'telegram_enabled', 'label' => __( 'Send order alerts to Telegram', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'telegram_bot_token', __( 'Bot Token', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_telegram', 'ordernotify_section_telegram', array( 'key' => 'telegram_bot_token', 'autocomplete' => 'off', 'description' => __( 'Create a free bot with @BotFather in Telegram and paste its token here.', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'telegram_chat_id', __( 'Chat ID', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_telegram', 'ordernotify_section_telegram', array( 'key' => 'telegram_chat_id', 'autocomplete' => 'off', 'description' => __( 'Your personal chat ID or a group chat ID. Message your bot once, then read the ID from the Telegram getUpdates API page.', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'ordernotify_test_telegram', __( 'Test Telegram', 'bundlewp-order-alerts' ), array( $this, 'field_test_button' ), 'ordernotify_tab_telegram', 'ordernotify_section_telegram', array( 'action' => 'telegram', 'label' => __( 'Send test message', 'bundlewp-order-alerts' ) ) );
 
 		// --- WhatsApp section (tab: WhatsApp) -----------------------------------
+		// Pro feature: same locked-panel treatment as Telegram.
 		add_settings_section(
 			'ordernotify_section_whatsapp',
-			__( 'WhatsApp (Meta Cloud API)', 'bundlewp-order-alerts' ),
-			array( $this, 'section_whatsapp_intro' ),
+			__( 'WhatsApp — Pro feature', 'bundlewp-order-alerts' ),
+			array( $this, 'section_pro_whatsapp' ),
 			'ordernotify_tab_whatsapp'
 		);
-		add_settings_field( 'whatsapp_enabled', __( 'WhatsApp notifications', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_whatsapp', 'ordernotify_section_whatsapp', array( 'key' => 'whatsapp_enabled', 'label' => __( 'Send order alerts to WhatsApp', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'whatsapp_phone_number_id', __( 'Phone Number ID', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_whatsapp', 'ordernotify_section_whatsapp', array( 'key' => 'whatsapp_phone_number_id', 'autocomplete' => 'off', 'description' => __( 'From your Meta WhatsApp app: WhatsApp → API Setup → Phone Number ID.', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'whatsapp_access_token', __( 'Access Token', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_whatsapp', 'ordernotify_section_whatsapp', array( 'key' => 'whatsapp_access_token', 'type' => 'password', 'autocomplete' => 'off' ) );
-		add_settings_field( 'whatsapp_recipient', __( 'Recipient phone number', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_whatsapp', 'ordernotify_section_whatsapp', array( 'key' => 'whatsapp_recipient', 'placeholder' => '919999999999', 'description' => __( 'The store owner number that receives alerts, with country code, digits only (no + or spaces).', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'ordernotify_test_whatsapp', __( 'Test WhatsApp', 'bundlewp-order-alerts' ), array( $this, 'field_test_button' ), 'ordernotify_tab_whatsapp', 'ordernotify_section_whatsapp', array( 'action' => 'whatsapp', 'label' => __( 'Send test message', 'bundlewp-order-alerts' ) ) );
 
 		// --- Events section (tab: Admin Alerts) ---------------------------------
 		add_settings_section(
@@ -362,8 +356,6 @@ class OrderPing_Settings {
 		add_settings_field( 'event_no_stock', __( 'Out of stock', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_admin', 'ordernotify_section_events', array( 'key' => 'event_no_stock', 'label' => __( 'A product goes out of stock (at most one alert per product every 12 hours)', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'event_high_value', __( 'High-value order', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_admin', 'ordernotify_section_events', array( 'key' => 'event_high_value', 'label' => __( 'Send a special alert when an order total reaches the threshold below', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'high_value_threshold', __( 'High-value threshold', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_admin', 'ordernotify_section_events', array( 'key' => 'high_value_threshold', 'type' => 'number', 'placeholder' => '500', 'description' => __( 'Order total (in your store currency) at or above which the high-value alert fires. Leave at 0 to disable.', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'high_value_telegram_chat_id', __( 'High-value Telegram Chat ID (extra)', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_admin', 'ordernotify_section_events', array( 'key' => 'high_value_telegram_chat_id', 'autocomplete' => 'off', 'description' => __( 'Optional. A second Telegram chat that also receives ONLY high-value alerts.', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'high_value_whatsapp_recipient', __( 'High-value WhatsApp number (extra)', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_admin', 'ordernotify_section_events', array( 'key' => 'high_value_whatsapp_recipient', 'placeholder' => '919999999999', 'description' => __( 'Optional. A second WhatsApp number that also receives ONLY high-value alerts, with country code, digits only.', 'bundlewp-order-alerts' ) ) );
 
 		// --- Daily sales summary section (tab: Admin Alerts) ---------------------
 		add_settings_section(
@@ -384,8 +376,6 @@ class OrderPing_Settings {
 		);
 		add_settings_field( 'customer_enabled', __( 'Customer alerts', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_enabled', 'label' => __( 'Also send alerts to the customer who placed the order', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'customer_email_enabled', __( 'Customer email', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_email_enabled', 'label' => __( 'Send customer alerts by email to the order billing email (uses your SMTP settings when enabled)', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'customer_whatsapp_enabled', __( 'Customer WhatsApp', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_whatsapp_enabled', 'label' => __( 'Send customer alerts by WhatsApp to the order billing phone', 'bundlewp-order-alerts' ) ) );
-		add_settings_field( 'default_country_code', __( 'Default country code', 'bundlewp-order-alerts' ), array( $this, 'field_text' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'default_country_code', 'placeholder' => '91', 'description' => __( 'Used for customer WhatsApp numbers that were entered without a country code, for example 91 for India. Digits only.', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'customer_event_new', __( 'Order confirmed', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_event_new', 'label' => __( 'Tell the customer when their order is confirmed', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'customer_event_pending', __( 'Pending payment', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_event_pending', 'label' => __( 'Tell the customer when their order is waiting for payment — the message always includes their pay link so they can complete it', 'bundlewp-order-alerts' ) ) );
 		add_settings_field( 'customer_event_onhold', __( 'Order on hold', 'bundlewp-order-alerts' ), array( $this, 'field_checkbox' ), 'ordernotify_tab_customer', 'ordernotify_section_customer', array( 'key' => 'customer_event_onhold', 'label' => __( 'Tell the customer when their order is placed on hold', 'bundlewp-order-alerts' ) ) );
@@ -437,23 +427,22 @@ class OrderPing_Settings {
 
 		$clean = self::defaults();
 
-		// Checkboxes.
-		foreach ( array( 'email_enabled', 'smtp_enabled', 'telegram_enabled', 'whatsapp_enabled', 'event_new', 'event_pending', 'event_onhold', 'event_failed', 'event_cancelled', 'event_completed', 'event_refunded', 'event_review', 'event_low_stock', 'event_no_stock', 'event_high_value', 'summary_enabled', 'customer_enabled', 'customer_email_enabled', 'customer_whatsapp_enabled', 'customer_event_new', 'customer_event_pending', 'customer_event_onhold', 'customer_event_completed', 'customer_event_refunded', 'customer_event_failed', 'customer_event_cancelled', 'cart_enabled', 'cart_price_drop_enabled', 'cart_low_stock_enabled' ) as $key ) {
+		// Checkboxes. Telegram / WhatsApp keys are deliberately NOT
+		// read from the form in the free build: they always fall back
+		// to the defaults in $clean, so any values stored by an older
+		// version are ignored (and cleared on the next save).
+		foreach ( array( 'email_enabled', 'smtp_enabled', 'event_new', 'event_pending', 'event_onhold', 'event_failed', 'event_cancelled', 'event_completed', 'event_refunded', 'event_review', 'event_low_stock', 'event_no_stock', 'event_high_value', 'summary_enabled', 'customer_enabled', 'customer_email_enabled', 'customer_event_new', 'customer_event_pending', 'customer_event_onhold', 'customer_event_completed', 'customer_event_refunded', 'customer_event_failed', 'customer_event_cancelled', 'cart_enabled', 'cart_price_drop_enabled', 'cart_low_stock_enabled' ) as $key ) {
 			$clean[ $key ] = ! empty( $input[ $key ] ) ? 1 : 0;
 		}
 
 		// Plain text fields.
-		foreach ( array( 'smtp_host', 'smtp_username', 'telegram_bot_token', 'telegram_chat_id', 'whatsapp_phone_number_id', 'high_value_telegram_chat_id' ) as $key ) {
+		foreach ( array( 'smtp_host', 'smtp_username' ) as $key ) {
 			$clean[ $key ] = isset( $input[ $key ] ) ? sanitize_text_field( wp_unslash( $input[ $key ] ) ) : '';
 		}
 
 		// High-value threshold: a non-negative amount in the store currency.
 		$threshold                    = isset( $input['high_value_threshold'] ) ? (float) sanitize_text_field( wp_unslash( $input['high_value_threshold'] ) ) : 0;
 		$clean['high_value_threshold'] = $threshold > 0 ? $threshold : 0;
-
-		// Extra high-value WhatsApp recipient and the default country code: digits only.
-		$clean['high_value_whatsapp_recipient'] = isset( $input['high_value_whatsapp_recipient'] ) ? preg_replace( '/\D+/', '', (string) wp_unslash( $input['high_value_whatsapp_recipient'] ) ) : '';
-		$clean['default_country_code']          = isset( $input['default_country_code'] ) ? preg_replace( '/\D+/', '', (string) wp_unslash( $input['default_country_code'] ) ) : '';
 
 		// Daily summary send time: strict HH:MM (24-hour), default 21:00.
 		$summary_time           = isset( $input['summary_time'] ) ? sanitize_text_field( wp_unslash( $input['summary_time'] ) ) : '21:00';
@@ -467,7 +456,7 @@ class OrderPing_Settings {
 		$clean['cart_low_stock_threshold'] = isset( $input['cart_low_stock_threshold'] ) ? absint( $input['cart_low_stock_threshold'] ) : 3;
 
 		// Passwords / tokens: strip tags and surrounding whitespace, keep the rest intact.
-		foreach ( array( 'smtp_password', 'whatsapp_access_token' ) as $key ) {
+		foreach ( array( 'smtp_password' ) as $key ) {
 			$clean[ $key ] = isset( $input[ $key ] ) ? trim( sanitize_text_field( wp_unslash( $input[ $key ] ) ) ) : '';
 		}
 
@@ -483,9 +472,6 @@ class OrderPing_Settings {
 		// Encryption whitelist.
 		$encryption               = isset( $input['smtp_encryption'] ) ? sanitize_text_field( wp_unslash( $input['smtp_encryption'] ) ) : 'tls';
 		$clean['smtp_encryption'] = in_array( $encryption, array( 'none', 'ssl', 'tls' ), true ) ? $encryption : 'tls';
-
-		// WhatsApp recipient: digits only (country code + number, as the Meta API expects).
-		$clean['whatsapp_recipient'] = isset( $input['whatsapp_recipient'] ) ? preg_replace( '/\D+/', '', (string) wp_unslash( $input['whatsapp_recipient'] ) ) : '';
 
 		// Template: allow line breaks, strip tags.
 		$clean['template'] = isset( $input['template'] ) ? sanitize_textarea_field( wp_unslash( $input['template'] ) ) : self::default_template();
@@ -528,53 +514,83 @@ class OrderPing_Settings {
 	}
 
 	/**
-	 * Telegram section intro.
+	 * The Pro plan product page.
 	 */
-	public function section_telegram_intro() {
-		echo '<p>' . esc_html__( 'The Telegram Bot API is free. Create a bot with @BotFather, paste its token, and get order alerts in Telegram instantly.', 'bundlewp-order-alerts' ) . '</p>';
+	const PRO_URL = 'https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/';
+
+	/**
+	 * Render the locked Pro panel shown instead of the Telegram /
+	 * WhatsApp credential forms in the free build.
+	 *
+	 * @param string $channel 'Telegram' or 'WhatsApp'.
+	 */
+	private function render_pro_panel( $channel ) {
+		echo '<div class="notice notice-info inline" style="margin: 10px 0; padding: 12px;">';
+		echo '<p><span class="dashicons dashicons-lock" style="vertical-align: text-bottom;"></span> <strong>';
+		/* translators: %s: channel name (Telegram or WhatsApp). */
+		printf( esc_html__( '%s alerts are part of the Pro plan.', 'bundlewp-order-alerts' ), esc_html( $channel ) );
+		echo '</strong></p>';
+		echo '<p>' . esc_html__( 'This free version sends all order alerts by email. The Pro plan adds:', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<ul style="list-style: disc; margin-left: 20px;">';
+		echo '<li>' . esc_html__( 'Telegram alerts for the store admin (new, pending, failed, cancelled, completed, refunded orders, high-value orders, reviews, stock alerts and the daily sales summary)', 'bundlewp-order-alerts' ) . '</li>';
+		echo '<li>' . esc_html__( 'WhatsApp alerts for the store admin, through your own Meta WhatsApp Cloud API account', 'bundlewp-order-alerts' ) . '</li>';
+		echo '<li>' . esc_html__( 'WhatsApp alerts to customers for their own orders', 'bundlewp-order-alerts' ) . '</li>';
+		echo '<li>' . esc_html__( 'Abandoned cart follow-ups by WhatsApp (reminder, price-drop and low-stock messages)', 'bundlewp-order-alerts' ) . '</li>';
+		echo '<li>' . esc_html__( 'Extra high-value alert recipients on Telegram and WhatsApp', 'bundlewp-order-alerts' ) . '</li>';
+		echo '</ul>';
+		echo '<p><a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener" class="button button-primary">' . esc_html__( 'Buy Pro — $19', 'bundlewp-order-alerts' ) . '</a></p>';
+		echo '<p class="description">' . esc_html__( 'Already bought Pro? Install the BundleWP Order Alerts Pro plugin — your settings carry over, and this free plugin can then be deactivated.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '</div>';
 	}
 
 	/**
-	 * WhatsApp section intro.
+	 * Telegram tab: locked Pro panel (no credential form in the free build).
 	 */
-	public function section_whatsapp_intro() {
-		echo '<p>' . esc_html__( 'Uses your own free Meta WhatsApp Cloud API app — no middleman service and no per-message markup from this plugin. Note: outside the 24-hour customer service window, WhatsApp may require an approved template message; free-form text works inside the window and for test sends to your own number.', 'bundlewp-order-alerts' ) . '</p>';
+	public function section_pro_telegram() {
+		$this->render_pro_panel( 'Telegram' );
+	}
+
+	/**
+	 * WhatsApp tab: locked Pro panel (no credential form in the free build).
+	 */
+	public function section_pro_whatsapp() {
+		$this->render_pro_panel( 'WhatsApp' );
 	}
 
 	/**
 	 * Events section intro.
 	 */
 	public function section_events_intro() {
-		echo '<p>' . esc_html__( 'Choose which order events send an alert. Each enabled channel above receives the selected events.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'Choose which order events send an alert. In this free version alerts are sent by email; Telegram and WhatsApp delivery is part of the Pro plan.', 'bundlewp-order-alerts' ) . '</p>';
 	}
 
 	/**
 	 * Daily summary section intro.
 	 */
 	public function section_summary_intro() {
-		echo '<p>' . esc_html__( 'One message per day with the day\'s order count, total sales and refunds, sent to every enabled admin channel above (email, Telegram, WhatsApp). Uses WP-Cron; times follow your site timezone.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'One message per day with the day\'s order count, total sales and refunds, sent by email. Uses WP-Cron; times follow your site timezone.', 'bundlewp-order-alerts' ) . '</p>';
 	}
 
 	/**
 	 * Customer alerts section intro.
 	 */
 	public function section_customer_intro() {
-		echo '<p>' . esc_html__( 'Admin alerts go to you; customer alerts go to the person who placed the order — by email to their billing email and/or by WhatsApp to their billing phone. Telegram is admin-only and is not used for customer alerts. Failed-payment and pending-payment alerts always include the customer\'s pay link.', 'bundlewp-order-alerts' ) . '</p>';
-		echo '<p>' . esc_html__( 'WhatsApp note: business-initiated WhatsApp messages sent outside 24 hours of the customer\'s last message need an approved template message in Meta. Plain text works inside the 24-hour window and for testing.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'Admin alerts go to you; customer alerts go to the person who placed the order, by email to their billing email. Failed-payment and pending-payment alerts always include the customer\'s pay link.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'Customer alerts by WhatsApp are part of the Pro plan — see the WhatsApp tab.', 'bundlewp-order-alerts' ) . '</p>';
 	}
 
 	/**
 	 * Cart follow-ups section intro.
 	 */
 	public function section_cart_intro() {
-		echo '<p>' . esc_html__( 'When a customer fills a cart but does not check out, these messages follow up on the customer channels chosen under Customer Alerts (email and/or WhatsApp). Telegram is admin-only and is never sent to customers. Each cart receives at most one reminder, one price-drop alert and one low-stock alert, and follow-ups stop the moment the customer orders. Tracked carts are listed under Order Alerts → Pending Carts.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'When a customer fills a cart but does not check out, these messages follow up by email. (Cart follow-ups by WhatsApp are part of the Pro plan.) Each cart receives at most one reminder, one price-drop alert and one low-stock alert, and follow-ups stop the moment the customer orders. Tracked carts are listed under Order Alerts → Pending Carts.', 'bundlewp-order-alerts' ) . '</p>';
 	}
 
 	/**
 	 * Template section intro.
 	 */
 	public function section_template_intro() {
-		echo '<p>' . esc_html__( 'One template is used by email, Telegram and WhatsApp. Placeholders: {site_name} {order_id} {status} {total} {currency} {customer_name} {customer_email} {items} {pay_link} {order_date}. Refund alerts add the refund amount and reason at the end.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'One template is used for the email alerts. Placeholders: {site_name} {order_id} {status} {total} {currency} {customer_name} {customer_email} {items} {pay_link} {order_date}. Refund alerts add the refund amount and reason at the end.', 'bundlewp-order-alerts' ) . '</p>';
 	}
 
 	// ---------------------------------------------------------------------
@@ -712,7 +728,7 @@ class OrderPing_Settings {
 			esc_attr( $key ),
 			esc_textarea( (string) $this->value( $key ) )
 		);
-		echo '<p class="description">' . esc_html__( 'Used for customer alerts on email and WhatsApp. Same placeholders as the admin template: {site_name} {order_id} {status} {total} {currency} {customer_name} {customer_email} {items} {pay_link} {order_date}.', 'bundlewp-order-alerts' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Used for customer email alerts. Same placeholders as the admin template: {site_name} {order_id} {status} {total} {currency} {customer_name} {customer_email} {items} {pay_link} {order_date}.', 'bundlewp-order-alerts' ) . '</p>';
 		echo '<p><button type="button" class="button" id="ordernotify-restore-customer-template">' . esc_html__( 'Restore default customer template', 'bundlewp-order-alerts' ) . '</button></p>';
 	}
 
@@ -739,7 +755,7 @@ class OrderPing_Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'BundleWP Order Alerts', 'bundlewp-order-alerts' ); ?></h1>
-			<p><?php echo esc_html__( 'Instant WooCommerce order alerts on channels you control: email (with your own free SMTP), Telegram and WhatsApp. No paid middleman service.', 'bundlewp-order-alerts' ); ?></p>
+			<p><?php echo esc_html__( 'Instant WooCommerce order alerts by email, with your own free SMTP settings. Telegram and WhatsApp alerts are available in the Pro plan — see the Telegram and WhatsApp tabs.', 'bundlewp-order-alerts' ); ?></p>
 			<h2 class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $tab_key => $tab ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=ordernotify&tab=' . $tab_key ) ); ?>" class="nav-tab<?php echo $tab_key === $active_tab ? ' nav-tab-active' : ''; ?>"><span class="dashicons <?php echo esc_attr( $tab['icon'] ); ?>" style="vertical-align: text-bottom;"></span> <?php echo esc_html( $tab['label'] ); ?></a>
@@ -916,31 +932,5 @@ JS;
 			wp_send_json_success( sprintf( __( 'Test email sent to %s.', 'bundlewp-order-alerts' ), $to ) );
 		}
 		wp_send_json_error( __( 'WordPress could not send the test email. Check your SMTP settings.', 'bundlewp-order-alerts' ) );
-	}
-
-	/**
-	 * AJAX: send a test Telegram message using the saved settings.
-	 */
-	public function ajax_test_telegram() {
-		$this->ajax_guard();
-		$notifier = new OrderPing_Notifier();
-		$result   = $notifier->send_telegram( __( 'BundleWP Order Alerts test message: your Telegram order alerts are connected correctly.', 'bundlewp-order-alerts' ) );
-		if ( true === $result ) {
-			wp_send_json_success( __( 'Test message sent to Telegram.', 'bundlewp-order-alerts' ) );
-		}
-		wp_send_json_error( is_string( $result ) ? $result : __( 'Telegram test failed. Check the Bot Token and Chat ID.', 'bundlewp-order-alerts' ) );
-	}
-
-	/**
-	 * AJAX: send a test WhatsApp message using the saved settings.
-	 */
-	public function ajax_test_whatsapp() {
-		$this->ajax_guard();
-		$notifier = new OrderPing_Notifier();
-		$result   = $notifier->send_whatsapp( __( 'BundleWP Order Alerts test message: your WhatsApp order alerts are connected correctly.', 'bundlewp-order-alerts' ) );
-		if ( true === $result ) {
-			wp_send_json_success( __( 'Test message sent to WhatsApp.', 'bundlewp-order-alerts' ) );
-		}
-		wp_send_json_error( is_string( $result ) ? $result : __( 'WhatsApp test failed. Check the Phone Number ID, Access Token and recipient number.', 'bundlewp-order-alerts' ) );
 	}
 }

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       BundleWP Order Alerts for WooCommerce
- * Description:       Get instant WooCommerce order alerts by email, Telegram and WhatsApp — for the admin and for customers — plus abandoned cart follow-ups and free built-in SMTP settings so WordPress email sends through your own mail account.
- * Version:           1.2.0
+ * Description:       Get instant WooCommerce order alerts by email — for the admin and for customers — plus abandoned cart email follow-ups and free built-in SMTP settings so WordPress email sends through your own mail account. Telegram and WhatsApp alerts are available in the Pro plan.
+ * Version:           1.3.0
  * Author:            BundleWP
  * Author URI:        https://bundlewp.com/
  * License:           GPLv2 or later
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ORDERNOTIFY_VERSION', '1.2.0' );
+define( 'ORDERNOTIFY_VERSION', '1.3.0' );
 define( 'ORDERNOTIFY_PLUGIN_FILE', __FILE__ );
 define( 'ORDERNOTIFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
