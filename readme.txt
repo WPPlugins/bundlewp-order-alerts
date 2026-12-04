@@ -4,7 +4,7 @@ Tags: woocommerce, order notifications, email alerts, smtp, abandoned cart
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ No. Every send is checked and wrapped so failures are only logged (when WP_DEBUG
 Yes. BundleWP Order Alerts declares compatibility with WooCommerce custom order tables (HPOS).
 
 == Changelog ==
+
+= 1.5.1 =
+* Changed: BundleWP offer links now pass through bundlewp.com so the site owner can count offer clicks.
 
 = 1.5.0 =
 * Added: tracked BundleWP offer links, a one-time dismissible bundle offer notice, and an optional mailing-list subscribe box on the settings page (strictly opt-in — no data is collected or sent automatically).

@@ -32,13 +32,39 @@ class OrderNotify_Growth {
 	}
 
 	/**
+	 * Click-recorder URL for a BundleWP offer link. The link passes
+	 * through bundlewp.com, which counts the click and then redirects
+	 * to the offer page. This site's URL is included in the link and
+	 * reaches bundlewp.com only when a user actually clicks the link —
+	 * nothing is ever sent automatically.
+	 *
+	 * @param string $target    Target key (bundle or a product slug).
+	 * @param string $placement box|notice|settings.
+	 * @return string
+	 */
+	public static function go_url( $target, $placement ) {
+		return 'https://bundlewp.com/?bw_go=1&p=' . self::SLUG . '&c=' . $placement . '&s=' . urlencode( home_url( '/' ) ) . '&t=' . $target;
+	}
+
+	/**
 	 * Tracked bundle page URL.
 	 *
 	 * @param string $placement box|notice|settings.
 	 * @return string
 	 */
 	public static function bundle_url( $placement ) {
-		return 'https://bundlewp.com/complete-business-software-bundle/?utm_source=' . self::SLUG . '&utm_medium=plugin&utm_campaign=bundle129&utm_content=' . $placement;
+		return self::go_url( 'bundle', $placement );
+	}
+
+	/**
+	 * Tracked product page URL.
+	 *
+	 * @param string $key       Product slug key.
+	 * @param string $placement box|notice|settings.
+	 * @return string
+	 */
+	public static function product_url( $key, $placement = 'box' ) {
+		return self::go_url( $key, $placement );
 	}
 
 	/**

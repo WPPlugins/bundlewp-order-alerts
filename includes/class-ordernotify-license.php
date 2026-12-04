@@ -254,9 +254,15 @@ class OrderNotify_License {
 	const DISMISSED_OPTION = 'ordernotify_license_dismissed';
 
 	/**
-	 * Where license keys are sold.
+	 * Where license keys are sold. Routed through the bundlewp.com
+	 * click recorder so the store owner can count offer clicks; the
+	 * link is only followed when a user clicks it.
+	 *
+	 * @return string
 	 */
-	const BUY_URL = 'https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/?utm_source=bundlewp-order-alerts&utm_medium=plugin&utm_campaign=product-links';
+	public static function buy_url() {
+		return OrderNotify_Growth::product_url( 'bundlewp-order-alerts-for-woocommerce', 'settings' );
+	}
 
 	/**
 	 * Daily cron hook for re-verification.

@@ -682,7 +682,7 @@ class OrderPing_Settings {
 		echo '<p>' . esc_html__( 'Telegram and WhatsApp are already built into this plugin — there is nothing extra to download. They unlock instantly with a one-time license key. Email alerts stay free forever, with or without a key. A license unlocks:', 'bundlewp-order-alerts' ) . '</p>';
 		$this->render_license_benefits();
 		$this->render_license_box();
-		echo '<p style="margin-top: 10px;"><a href="' . esc_url( OrderNotify_License::BUY_URL ) . '" target="_blank" rel="noopener" class="button">' . esc_html__( "Don't have a key? Buy one — $19", 'bundlewp-order-alerts' ) . '</a></p>';
+		echo '<p style="margin-top: 10px;"><a href="' . esc_url( OrderNotify_License::buy_url() ) . '" target="_blank" rel="noopener" class="button">' . esc_html__( "Don't have a key? Buy one — $19", 'bundlewp-order-alerts' ) . '</a></p>';
 		echo '<p class="description">' . esc_html__( 'You can also manage your license any time under the License tab.', 'bundlewp-order-alerts' ) . '</p>';
 		echo '</div>';
 	}
@@ -737,7 +737,7 @@ class OrderPing_Settings {
 		echo '<p>' . esc_html__( 'Email alerts are completely free and need no key. Telegram and WhatsApp are built into this plugin and unlock with a one-time license key — enter yours below.', 'bundlewp-order-alerts' ) . '</p>';
 		$this->render_license_benefits();
 		$this->render_license_box();
-		echo '<p style="margin-top: 10px;"><a href="' . esc_url( OrderNotify_License::BUY_URL ) . '" target="_blank" rel="noopener" class="button button-primary">' . esc_html__( "Don't have a key? Buy one — $19", 'bundlewp-order-alerts' ) . '</a></p>';
+		echo '<p style="margin-top: 10px;"><a href="' . esc_url( OrderNotify_License::buy_url() ) . '" target="_blank" rel="noopener" class="button button-primary">' . esc_html__( "Don't have a key? Buy one — $19", 'bundlewp-order-alerts' ) . '</a></p>';
 	}
 
 	// ---------------------------------------------------------------------
