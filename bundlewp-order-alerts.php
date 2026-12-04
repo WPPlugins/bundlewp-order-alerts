@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       BundleWP Order Alerts for WooCommerce
- * Description:       Get instant WooCommerce order alerts by email — for the admin and for customers — plus abandoned cart email follow-ups and free built-in SMTP settings so WordPress email sends through your own mail account. Telegram and WhatsApp alerts are available in the Pro plan.
- * Version:           1.3.0
+ * Description:       Get instant WooCommerce order alerts by email, Telegram and WhatsApp — for the admin and for customers — plus abandoned cart follow-ups and free built-in SMTP settings so WordPress email sends through your own mail account.
+ * Version:           1.4.0
  * Author:            BundleWP
  * Author URI:        https://bundlewp.com/
  * License:           GPLv2 or later
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ORDERNOTIFY_VERSION', '1.3.0' );
+define( 'ORDERNOTIFY_VERSION', '1.4.0' );
 define( 'ORDERNOTIFY_PLUGIN_FILE', __FILE__ );
 define( 'ORDERNOTIFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -121,6 +121,9 @@ function ordernotify_activate() {
 	if ( ! wp_next_scheduled( 'ordernotify_cart_followups' ) ) {
 		wp_schedule_event( time(), 'hourly', 'ordernotify_cart_followups' );
 	}
+	if ( ! wp_next_scheduled( 'ordernotify_license_check' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'ordernotify_license_check' );
+	}
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-cart.php';
 	OrderPing_Cart_Followups::create_table();
 }
@@ -142,6 +145,12 @@ function ordernotify_deactivate() {
 		wp_unschedule_event( $cart_timestamp, 'ordernotify_cart_followups' );
 	}
 	wp_clear_scheduled_hook( 'ordernotify_cart_followups' );
+
+	$license_timestamp = wp_next_scheduled( 'ordernotify_license_check' );
+	if ( $license_timestamp ) {
+		wp_unschedule_event( $license_timestamp, 'ordernotify_license_check' );
+	}
+	wp_clear_scheduled_hook( 'ordernotify_license_check' );
 }
 register_deactivation_hook( __FILE__, 'ordernotify_deactivate' );
 
@@ -149,10 +158,14 @@ register_deactivation_hook( __FILE__, 'ordernotify_deactivate' );
  * Boot the plugin once all plugins are loaded.
  */
 function ordernotify_init() {
+	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-license.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-settings.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-smtp.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-notifier.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-cart.php';
+
+	// License state, daily re-verification cron and license notices.
+	OrderNotify_License::init();
 
 	// Settings page + Settings API + test-message AJAX handlers.
 	OrderPing_Settings::instance();

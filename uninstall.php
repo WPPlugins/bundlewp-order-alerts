@@ -12,7 +12,17 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'ordernotify_settings' );
+delete_option( 'ordernotify_license' );
+delete_option( 'ordernotify_license_notices' );
+delete_option( 'ordernotify_license_dismissed' );
 delete_transient( 'ordernotify_needs_woocommerce' );
+
+// Clear the daily license re-verification cron event.
+$ordernotify_license_timestamp = wp_next_scheduled( 'ordernotify_license_check' );
+if ( $ordernotify_license_timestamp ) {
+	wp_unschedule_event( $ordernotify_license_timestamp, 'ordernotify_license_check' );
+}
+wp_clear_scheduled_hook( 'ordernotify_license_check' );
 
 // Clear the daily sales summary cron event.
 $ordernotify_timestamp = wp_next_scheduled( 'ordernotify_daily_summary' );

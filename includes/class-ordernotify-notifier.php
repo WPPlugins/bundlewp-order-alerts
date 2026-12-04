@@ -1,9 +1,7 @@
 <?php
 /**
  * BundleWP Order Alerts notifier: WooCommerce event handlers plus the
- * email sender. Telegram and WhatsApp sending lives in the Pro
- * version (BundleWP Order Alerts Pro) — this free build contains no
- * code path that can reach the Telegram or Meta APIs.
+ * email, Telegram and WhatsApp senders.
  *
  * Every send is defensive: HTTP failures are checked with
  * is_wp_error(), wrapped in try/catch, and only logged (when
@@ -574,8 +572,8 @@ class OrderPing_Notifier {
 	/**
 	 * High-value order alert: fires once per order when the order
 	 * total reaches the configured threshold. Goes to every enabled
-	 * admin channel. (The Pro version additionally sends it to an
-	 * extra Telegram chat and WhatsApp number.)
+	 * admin channel, plus the optional extra Telegram chat and
+	 * WhatsApp number that receive ONLY high-value alerts.
 	 *
 	 * @param WC_Order $order Order.
 	 */
@@ -604,6 +602,14 @@ class OrderPing_Notifier {
 				$order->get_order_number()
 			);
 			$this->dispatch_admin( $message, $subject, $settings );
+
+			// Extra recipients that receive only high-value alerts.
+			if ( ! empty( $settings['telegram_enabled'] ) && ! empty( $settings['high_value_telegram_chat_id'] ) ) {
+				$this->send_telegram( $message, (string) $settings['high_value_telegram_chat_id'] );
+			}
+			if ( ! empty( $settings['whatsapp_enabled'] ) && ! empty( $settings['high_value_whatsapp_recipient'] ) ) {
+				$this->send_whatsapp( $message, (string) $settings['high_value_whatsapp_recipient'] );
+			}
 		} catch ( Throwable $e ) {
 			ordernotify_log( 'High-value notification failed: ' . $e->getMessage() );
 		}
@@ -617,10 +623,14 @@ class OrderPing_Notifier {
 	 * @param array  $settings Plugin settings.
 	 */
 	private function dispatch_admin( $message, $subject, $settings ) {
-		// The free version sends admin alerts by email only. Telegram
-		// and WhatsApp admin alerts are Pro features.
 		if ( ! empty( $settings['email_enabled'] ) ) {
 			$this->send_email( $subject, $message, $settings );
+		}
+		if ( ! empty( $settings['telegram_enabled'] ) ) {
+			$this->send_telegram( $message );
+		}
+		if ( ! empty( $settings['whatsapp_enabled'] ) ) {
+			$this->send_whatsapp( $message );
 		}
 	}
 
@@ -629,8 +639,8 @@ class OrderPing_Notifier {
 	// ---------------------------------------------------------------------
 
 	/**
-	 * Send an alert to the customer who placed the order, by email.
-	 * (WhatsApp customer alerts are a Pro feature.) Duplicate-guarded
+	 * Send an alert to the customer who placed the order, by email
+	 * and/or WhatsApp (Telegram is admin-only). Duplicate-guarded
 	 * per order + event in order meta; never breaks checkout.
 	 *
 	 * @param string               $event     Customer event key: new|pending|onhold|failed|cancelled|completed|refunded.
@@ -678,9 +688,43 @@ class OrderPing_Notifier {
 				}
 			}
 
+			// WhatsApp to the order's billing phone.
+			if ( ! empty( $settings['customer_whatsapp_enabled'] ) ) {
+				$phone = $this->normalize_customer_phone( $order->get_billing_phone(), $settings );
+				if ( '' !== $phone ) {
+					$this->send_whatsapp( $message, $phone );
+				} else {
+					ordernotify_log( 'Customer WhatsApp alert skipped: no usable billing phone.' );
+				}
+			}
 		} catch ( Throwable $e ) {
 			ordernotify_log( 'Customer notification failed: ' . $e->getMessage() );
 		}
+	}
+
+	/**
+	 * Normalize a customer phone number to the digits-only
+	 * international format the Meta API expects. When the number
+	 * does not already start with the configured default country
+	 * code, a single leading 0 is dropped and the code is prefixed.
+	 *
+	 * @param string $raw      Raw billing phone.
+	 * @param array  $settings Plugin settings.
+	 * @return string Digits-only number, or '' when unusable.
+	 */
+	private function normalize_customer_phone( $raw, $settings ) {
+		$digits = preg_replace( '/\D+/', '', (string) $raw );
+		if ( '' === $digits ) {
+			return '';
+		}
+		$country_code = isset( $settings['default_country_code'] ) ? preg_replace( '/\D+/', '', (string) $settings['default_country_code'] ) : '';
+		if ( '' !== $country_code && 0 !== strpos( $digits, $country_code ) ) {
+			if ( 0 === strpos( $digits, '0' ) ) {
+				$digits = substr( $digits, 1 );
+			}
+			$digits = $country_code . $digits;
+		}
+		return $digits;
 	}
 
 	// ---------------------------------------------------------------------
@@ -783,7 +827,7 @@ class OrderPing_Notifier {
 	}
 
 	// ---------------------------------------------------------------------
-	// Channel sender (email; also used by the settings page test button)
+	// Channel senders (also used by the settings page test buttons)
 	// ---------------------------------------------------------------------
 
 	/**
@@ -820,4 +864,134 @@ class OrderPing_Notifier {
 		}
 	}
 
+	/**
+	 * Send a Telegram message via the free Bot API.
+	 *
+	 * @param string $message Message text.
+	 * @param string $chat_id Optional chat ID override (defaults to the saved admin Chat ID).
+	 * @return true|string True on success, error message on failure.
+	 */
+	public function send_telegram( $message, $chat_id = '' ) {
+		try {
+			// License gate: Telegram is a licensed channel. Every
+			// Telegram send (admin alerts, high-value extras and the
+			// settings test button) goes through this method, so this
+			// one check covers them all. Email is never gated.
+			if ( ! OrderNotify_License::is_active() ) {
+				ordernotify_log( 'Telegram send skipped: no active license.' );
+				return __( 'Telegram alerts are locked. Activate your license key under Order Alerts → License to use this channel.', 'bundlewp-order-alerts' );
+			}
+			$settings = ordernotify_get_settings();
+			$token    = isset( $settings['telegram_bot_token'] ) ? trim( (string) $settings['telegram_bot_token'] ) : '';
+			if ( '' === $chat_id ) {
+				$chat_id = isset( $settings['telegram_chat_id'] ) ? trim( (string) $settings['telegram_chat_id'] ) : '';
+			} else {
+				$chat_id = trim( $chat_id );
+			}
+			if ( '' === $token || '' === $chat_id ) {
+				return __( 'Telegram Bot Token or Chat ID is missing.', 'bundlewp-order-alerts' );
+			}
+
+			$response = wp_remote_post(
+				'https://api.telegram.org/bot' . $token . '/sendMessage',
+				array(
+					'timeout' => 15,
+					'body'    => array(
+						'chat_id'                  => $chat_id,
+						'text'                     => $message,
+						'disable_web_page_preview' => 'true',
+					),
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				ordernotify_log( 'Telegram send failed: ' . $response->get_error_message() );
+				return $response->get_error_message();
+			}
+			$code = wp_remote_retrieve_response_code( $response );
+			$body = json_decode( wp_remote_retrieve_body( $response ), true );
+			if ( 200 !== $code || empty( $body['ok'] ) ) {
+				$detail = isset( $body['description'] ) ? $body['description'] : 'HTTP ' . $code;
+				ordernotify_log( 'Telegram send failed: ' . $detail );
+				/* translators: %s: Telegram API error description. */
+				return sprintf( __( 'Telegram API error: %s', 'bundlewp-order-alerts' ), $detail );
+			}
+			return true;
+		} catch ( Throwable $e ) {
+			ordernotify_log( 'Telegram send failed: ' . $e->getMessage() );
+			return $e->getMessage();
+		}
+	}
+
+	/**
+	 * Send a WhatsApp message via the user's own Meta WhatsApp Cloud API app.
+	 *
+	 * @param string $message   Message text.
+	 * @param string $recipient Optional recipient override, digits with country code
+	 *                          (defaults to the saved admin recipient number).
+	 * @return true|string True on success, error message on failure.
+	 */
+	public function send_whatsapp( $message, $recipient = '' ) {
+		try {
+			// License gate: WhatsApp is a licensed channel. Every
+			// WhatsApp send (admin alerts, customer alerts, cart
+			// follow-ups, high-value extras and the settings test
+			// button) goes through this method, so this one check
+			// covers them all. Email is never gated.
+			if ( ! OrderNotify_License::is_active() ) {
+				ordernotify_log( 'WhatsApp send skipped: no active license.' );
+				return __( 'WhatsApp alerts are locked. Activate your license key under Order Alerts → License to use this channel.', 'bundlewp-order-alerts' );
+			}
+			$settings      = ordernotify_get_settings();
+			$phone_id      = isset( $settings['whatsapp_phone_number_id'] ) ? trim( (string) $settings['whatsapp_phone_number_id'] ) : '';
+			$access_token  = isset( $settings['whatsapp_access_token'] ) ? trim( (string) $settings['whatsapp_access_token'] ) : '';
+			if ( '' === $recipient ) {
+				$recipient = isset( $settings['whatsapp_recipient'] ) ? (string) $settings['whatsapp_recipient'] : '';
+			}
+			$recipient = preg_replace( '/\D+/', '', (string) $recipient );
+			if ( '' === $phone_id || '' === $access_token || '' === $recipient ) {
+				return __( 'WhatsApp Phone Number ID, Access Token or recipient number is missing.', 'bundlewp-order-alerts' );
+			}
+
+			$response = wp_remote_post(
+				'https://graph.facebook.com/v21.0/' . rawurlencode( $phone_id ) . '/messages',
+				array(
+					'timeout' => 15,
+					'headers' => array(
+						'Authorization' => 'Bearer ' . $access_token,
+						'Content-Type'  => 'application/json',
+					),
+					'body'    => wp_json_encode(
+						array(
+							'messaging_product' => 'whatsapp',
+							'recipient_type'    => 'individual',
+							'to'                => $recipient,
+							'type'              => 'text',
+							'text'              => array(
+								'preview_url' => false,
+								'body'        => $message,
+							),
+						)
+					),
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				ordernotify_log( 'WhatsApp send failed: ' . $response->get_error_message() );
+				return $response->get_error_message();
+			}
+			$code = wp_remote_retrieve_response_code( $response );
+			if ( 200 !== $code ) {
+				$body   = json_decode( wp_remote_retrieve_body( $response ), true );
+				$detail = isset( $body['error']['message'] ) ? $body['error']['message'] : 'HTTP ' . $code;
+				ordernotify_log( 'WhatsApp send failed: ' . $detail );
+				/* translators: %s: Meta API error message. */
+				return sprintf( __( 'WhatsApp API error: %s', 'bundlewp-order-alerts' ), $detail );
+			}
+			return true;
+		} catch ( Throwable $e ) {
+			ordernotify_log( 'WhatsApp send failed: ' . $e->getMessage() );
+			return $e->getMessage();
+		}
+	}
 }

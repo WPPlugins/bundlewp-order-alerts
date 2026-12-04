@@ -499,9 +499,10 @@ class OrderPing_Cart_Followups {
 	// ---------------------------------------------------------------------
 
 	/**
-	 * Send one cart follow-up message to the customer by email,
-	 * honouring the same customer channel settings as the order
-	 * customer alerts. (WhatsApp cart follow-ups are a Pro feature.)
+	 * Send one cart follow-up message to the customer, by email
+	 * and/or WhatsApp, honouring the same customer channel settings
+	 * as the order customer alerts. Telegram stays admin-only and is
+	 * never used here.
 	 *
 	 * @param object $row       Carts table row.
 	 * @param string $type      'reminder' | 'price' | 'stock'.
@@ -570,8 +571,47 @@ class OrderPing_Cart_Followups {
 				}
 			}
 
+			// WhatsApp — through the notifier's sender, which uses the
+			// same Meta Cloud API call as the customer order alerts.
+			if ( ! empty( $settings['customer_whatsapp_enabled'] ) && ! empty( $row->phone ) ) {
+				$phone_id     = isset( $settings['whatsapp_phone_number_id'] ) ? trim( (string) $settings['whatsapp_phone_number_id'] ) : '';
+				$access_token = isset( $settings['whatsapp_access_token'] ) ? trim( (string) $settings['whatsapp_access_token'] ) : '';
+				if ( '' !== $phone_id && '' !== $access_token ) {
+					$phone = $this->normalize_phone( $row->phone, $settings );
+					if ( '' !== $phone ) {
+						$notifier = new OrderPing_Notifier();
+						$notifier->send_whatsapp( $message, $phone );
+					} else {
+						ordernotify_log( 'Cart follow-up WhatsApp skipped: no usable phone.' );
+					}
+				}
+			}
 		} catch ( Throwable $e ) {
 			ordernotify_log( 'Cart follow-up send failed: ' . $e->getMessage() );
 		}
+	}
+
+	/**
+	 * Normalize a phone number to the digits-only international
+	 * format the Meta API expects (same rules as the notifier's
+	 * customer phone normalization).
+	 *
+	 * @param string $raw      Raw phone number.
+	 * @param array  $settings Plugin settings.
+	 * @return string Digits-only number, or '' when unusable.
+	 */
+	private function normalize_phone( $raw, $settings ) {
+		$digits = preg_replace( '/\D+/', '', (string) $raw );
+		if ( '' === $digits ) {
+			return '';
+		}
+		$country_code = isset( $settings['default_country_code'] ) ? preg_replace( '/\D+/', '', (string) $settings['default_country_code'] ) : '';
+		if ( '' !== $country_code && 0 !== strpos( $digits, $country_code ) ) {
+			if ( 0 === strpos( $digits, '0' ) ) {
+				$digits = substr( $digits, 1 );
+			}
+			$digits = $country_code . $digits;
+		}
+		return $digits;
 	}
 }

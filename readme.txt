@@ -4,100 +4,121 @@ Tags: woocommerce, order notifications, email alerts, smtp, abandoned cart
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Instant WooCommerce order alerts by email — plus Telegram & WhatsApp alerts in the Pro plan.
+Instant WooCommerce order alerts by email, Telegram & WhatsApp — plus abandoned cart follow-ups and free SMTP settings.
 
 == Description ==
 
-BundleWP Order Alerts tells you the moment something happens in your WooCommerce store — a new order, a failed payment, a cancellation, a completion or a refund — by email, to you and to your customers. It can send every WordPress email through your own SMTP account, and there is no middleman service and nothing to subscribe to for the email alerts.
+BundleWP Order Alerts tells you the moment something happens in your WooCommerce store — a new order, a failed payment, a cancellation, a completion or a refund — on channels you control yourself. Email alerts are completely free. Telegram and WhatsApp are built into this same plugin and unlock with a one-time license key ($19 at bundlewp.com — see below); there is no separate download and no subscription. The plugin talks directly to the free Telegram Bot API and to your own Meta WhatsApp Cloud API account, and it can send every WordPress email through your own SMTP account.
 
-**Telegram and WhatsApp alerts are part of the Pro plan.** The Pro version (BundleWP Order Alerts Pro, $19 one-time at bundlewp.com) adds Telegram alerts and WhatsApp alerts for the admin, WhatsApp alerts for customers, and abandoned cart follow-ups by WhatsApp. Get it here: https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/
+The settings live in their own top-level **Order Alerts** menu in the WordPress admin, organised into tabs: Email & SMTP, Telegram, WhatsApp, License, Admin Alerts, Customer Alerts, Cart Follow-ups and Templates.
 
-The settings live in their own top-level **Order Alerts** menu in the WordPress admin, organised into tabs: Email & SMTP, Telegram, WhatsApp, Admin Alerts, Customer Alerts, Cart Follow-ups and Templates. The Telegram and WhatsApp tabs show what the Pro plan includes.
-
-**What you get (free)**
+**What you get**
 
 * **Email alerts** to the store admin email (plus one optional extra recipient), with a built-in **SMTP settings** section so all WordPress email — order mails, password resets, everything — sends through your own mail account for free.
+* **Telegram alerts** through the free Telegram Bot API (create a bot with @BotFather in two minutes). *(Unlocked with a license key.)*
+* **WhatsApp alerts** through your own Meta WhatsApp Cloud API app — no third-party gateway and no per-message markup. *(Unlocked with a license key.)*
 * **Events you choose:** new order, pending payment order, on-hold order, failed order, cancelled order, completed order, and refunds (full or partial, with the refund amount and reason).
 * **Failed-order and pending-payment alerts always include the customer's pay link**, so you can follow up and recover the sale.
-* **High-value order alerts:** set a threshold and get a special email alert for big orders.
-* **Daily sales summary:** one email a day (at the time you choose) with the day's order count, total sales and refunds.
+* **High-value order alerts:** set a threshold and get a special alert for big orders — optionally also sent to a second Telegram chat and a second WhatsApp number that receive only these alerts.
+* **Daily sales summary:** one message a day (at the time you choose) with the day's order count, total sales and refunds.
 * **Review alerts:** get told the moment a product review is approved, with the star rating and review text.
 * **Stock alerts:** low-stock and out-of-stock alerts per product (at most one per product every 12 hours, so no spam).
-* **Customer email alerts with the same event rules as the admin alerts:** optionally email the customer too — order confirmed, pending payment (always with their pay link), order on hold, order completed, order cancelled, refund processed, and failed payment (always with their pay link) — using its own friendly template.
-* **Abandoned cart email follow-ups:** when a customer fills a cart but does not check out, the plugin remembers the cart and follows up by email — a reminder after the delay you set, a price-drop alert when an item in the cart gets cheaper, and a low-stock alert when an item is about to run out. Each cart gets at most one of each message, and follow-ups stop the moment the customer orders. Tracked carts are listed under **Order Alerts → Pending Carts**.
-* **One message template** for the admin email alerts with placeholders: {site_name}, {order_id}, {status}, {total}, {currency}, {customer_name}, {customer_email}, {items}, {pay_link}, {order_date}, plus a separate customer template and separate cart follow-up templates.
-* **A test button** for email — save your settings, send a test, and know it works before the first real order.
+* **Customer alerts with the same event rules as the admin alerts:** optionally message the customer too — order confirmed, pending payment (always with their pay link), order on hold, order completed, order cancelled, refund processed, and failed payment (always with their pay link) — by email and WhatsApp, using its own friendly template. (Telegram stays admin-only.)
+* **Abandoned cart follow-ups:** when a customer fills a cart but does not check out, the plugin remembers the cart and follows up on the customer channels — a reminder after the delay you set, a price-drop alert when an item in the cart gets cheaper, and a low-stock alert when an item is about to run out. Each cart gets at most one of each message, and follow-ups stop the moment the customer orders. Tracked carts are listed under **Order Alerts → Pending Carts**.
+* **One message template** for all admin channels with placeholders: {site_name}, {order_id}, {status}, {total}, {currency}, {customer_name}, {customer_email}, {items}, {pay_link}, {order_date}, plus a separate customer template and separate cart follow-up templates.
+* **Test buttons** for every channel — save your settings, send a test, and know it works before the first real order.
 * Duplicate protection: each order event is only ever sent once per order, for admin and customer alerts alike.
 
-**What the Pro plan adds**
+**Free email — Telegram & WhatsApp unlocked by license**
 
-* Telegram alerts for the admin, through the free Telegram Bot API.
-* WhatsApp alerts for the admin, through your own Meta WhatsApp Cloud API account.
-* WhatsApp alerts to customers for their own orders.
-* Abandoned cart follow-ups by WhatsApp.
-* Extra high-value alert recipients on Telegram and WhatsApp, and test buttons for both channels.
-
-Pro is a one-time $19 purchase at bundlewp.com — no subscription and no license key; installing the Pro plugin is all it takes, and your settings from this free version carry over: https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/
+* Email alerts (admin alerts, customer alerts and cart follow-ups by email) and the SMTP settings are completely free, forever, with no key and no account.
+* Telegram and WhatsApp are part of this same plugin — nothing extra to install. They unlock instantly when you enter a license key in **Order Alerts → License**. A key costs **$19 one-time** at [bundlewp.com](https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/) — no subscription and no per-message fees from us.
+* Telegram's Bot API itself is free to use, and Meta's WhatsApp Cloud API account is free to create; this plugin adds no fees and no markup. (Meta's own pricing rules for conversations may apply to your account, and outside the 24-hour customer service window WhatsApp may require an approved template message.)
+* The key is verified with the Doffl license service when you activate it and about once a day after that. If the license server cannot be reached, the channels keep their last known status — you are never locked out over a temporary outage.
 
 **Private by design**
 
-BundleWP Order Alerts has no tracking, no analytics, no external assets and no account on any third-party server. Email is sent through your own WordPress site and the mail account you configure. The external services are documented in the External services section below.
+BundleWP Order Alerts has no tracking and no analytics. Your bot token and API credentials stay in your own WordPress database and are only ever sent to Telegram and Meta when a message is sent. The only other connection is the license check: when you activate or the plugin re-verifies a license, it sends the license key, your site's domain and your server's host name to the Doffl license service (documented in the External services section below). The external services it connects to are documented in the External services section below.
 
 == External services ==
 
-This free version sends email only. It connects to the mail server you configure yourself in the plugin settings (your hosting mailbox, Gmail, or any SMTP provider). Email is sent through your own mail account only; the plugin does not route email through any server of its own, and it contains no tracking or analytics.
-
-The **Pro version** additionally connects to the following third-party services, only when you enable them there and only with your own accounts and credentials:
+This plugin connects to the following third-party services, only when you enable them and only with your own accounts and credentials. No data is sent anywhere else: the plugin operates no server of its own and contains no tracking or analytics.
 
 **Telegram Bot API** (api.telegram.org)
-The Pro version connects to the Telegram Bot API to send alert messages to the store admin's own Telegram chat, using a bot the admin creates with @BotFather. When an enabled order event happens (or the admin clicks the Telegram test button), the Pro version sends the admin's bot token (for authentication), the chat ID from the settings, and the message text — which contains order details such as the order number, status, total, customer name and email, and the items bought.
+This plugin connects to the Telegram Bot API to send alert messages to the store admin's own Telegram chat, using a bot the admin creates with @BotFather. When an enabled order event happens (or the admin clicks the Telegram test button), the plugin sends the admin's bot token (for authentication), the chat ID from the settings, and the message text — which contains order details such as the order number, status, total, customer name and email, and the items bought.
 Service terms: https://telegram.org/tos
 Privacy policy: https://telegram.org/privacy
 
 **Meta WhatsApp Cloud API** (graph.facebook.com)
-The Pro version connects to Meta's WhatsApp Cloud API to send alert messages to the admin's own WhatsApp number and, when customer alerts are enabled, to customers' WhatsApp numbers, using the admin's own Meta app. When an enabled event happens (or a test message is sent), the Pro version sends the admin's access token (for authentication), the recipient's phone number, and the message text — which contains order details such as the order number, status, total, customer name and email, and the items bought.
+This plugin connects to Meta's WhatsApp Cloud API to send alert messages to the admin's own WhatsApp number and, when customer alerts are enabled, to customers' WhatsApp numbers, using the admin's own Meta app. When an enabled event happens (or a test message is sent), the plugin sends the admin's access token (for authentication), the recipient's phone number, and the message text — which contains order details such as the order number, status, total, customer name and email, and the items bought.
 Service terms: https://www.whatsapp.com/legal/business-terms
 Privacy policy: https://www.facebook.com/privacy/policy
+
+**SMTP email** uses the mail server you configure yourself in the plugin settings (your hosting mailbox, Gmail, or any SMTP provider). Email is sent through your own mail account only; the plugin does not route email through any server of its own.
+
+**Doffl license service** (doffl.com)
+Telegram and WhatsApp sending is unlocked with a license key bought at bundlewp.com, and this plugin connects to the Doffl license service to check that key. When the admin activates a key (Order Alerts → License), when the plugin re-verifies it (about once a day, automatically), when the admin deactivates it, and when it fetches any notifications attached to the license, the plugin sends the license key, this site's domain and the server's host name to doffl.com. No order data, customer data or message content is ever sent to this service, and email alerts work without any license connection at all.
+Service terms: https://doffl.com/terms
+Privacy policy: https://doffl.com/privacy
 
 == Installation ==
 
 1. Upload the `bundlewp-order-alerts` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New → Upload.
 2. Activate the plugin. (WooCommerce must be installed and active.)
 3. Go to **Order Alerts** in the WordPress admin menu.
-4. Email alerts are on by default. Optionally enable SMTP and fill in your mail server details, then send a test email.
+4. Turn on the channels you want:
+   * Email: alerts are on by default. Optionally enable SMTP and fill in your mail server details, then send a test email.
+   * Telegram and WhatsApp: first activate your license key in the **License** tab (buy one at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ if you don't have one yet). Then:
+   * Telegram: paste your Bot Token and Chat ID, then send a test message.
+   * WhatsApp: paste your Meta Phone Number ID, Access Token and your recipient number (with country code), then send a test message.
 5. Choose which order events notify the admin (Admin Alerts tab), adjust the message template if you like (Templates tab), and save.
-6. Optional extras: high-value order threshold and the daily sales summary time (Admin Alerts tab), customer email alerts with the same event rules (Customer Alerts tab), and abandoned cart email follow-ups (Cart Follow-ups tab).
-7. For Telegram and WhatsApp alerts, get the Pro plan — the Telegram and WhatsApp tabs inside the settings explain what it includes.
+6. Optional extras: high-value order threshold and the daily sales summary time (Admin Alerts tab), customer alerts with the same event rules (Customer Alerts tab), and abandoned cart follow-ups (Cart Follow-ups tab).
 
 == Frequently Asked Questions ==
 
 = Is BundleWP Order Alerts really free? =
 
-Yes. This plugin is free and open source (GPLv2), and every feature listed as free above — all email alerts, customer email alerts, abandoned cart email follow-ups, SMTP settings, the daily summary, review and stock alerts — works without paying anything. Telegram and WhatsApp alerts are the Pro plan: a one-time $19 purchase at bundlewp.com, no subscription.
+The email alerts are — completely, including SMTP settings, customer alerts and abandoned cart follow-ups by email. Telegram and WhatsApp are included in this same plugin but need a one-time license key ($19 at bundlewp.com) to unlock; there is no subscription. The plugin itself is open source (GPLv2), and the channels use the free Telegram Bot API and your own free Meta WhatsApp Cloud API account.
 
-= How do I get Telegram and WhatsApp alerts? =
+= How does the license key work? =
 
-They are part of BundleWP Order Alerts Pro ($19 one-time): https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ — install the Pro plugin and your settings from this free version carry over. In Pro, Telegram works through a bot you create with @BotFather (the Telegram Bot API itself is free), and WhatsApp works through your own Meta WhatsApp Cloud API app (free to create; Meta's own pricing rules for conversations may apply to your account, and outside the 24-hour customer service window WhatsApp may require an approved template message).
+Buy a key at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ and paste it under **Order Alerts → License** (or into the box on the locked Telegram / WhatsApp tabs) and click Activate. The plugin verifies the key with the Doffl license service and unlocks Telegram and WhatsApp instantly — no extra download. The key is re-checked about once a day; if the license server is temporarily unreachable, the channels keep their last known status instead of locking you out. Deactivate the key on the License tab to free it for another site.
+
+= How do I get a Telegram Bot Token and Chat ID? =
+
+Open Telegram, talk to @BotFather, send /newbot and follow the steps — you get a Bot Token. Then send any message to your new bot, open https://api.telegram.org/botYOUR_TOKEN/getUpdates in a browser, and copy the "chat" → "id" value as your Chat ID.
+
+= How do I get the WhatsApp credentials? =
+
+Create a free app at developers.facebook.com, add the WhatsApp product, and open WhatsApp → API Setup. You will find the Phone Number ID and a temporary Access Token there (create a permanent token with a system user for long-term use). The recipient is your own phone number with country code, digits only.
+
+= Why did my WhatsApp test fail outside business hours? =
+
+WhatsApp only allows free-form text messages inside the 24-hour customer service window (after the recipient has messaged your number). Outside that window, Meta requires an approved template message. Test sends to your own number work after you have messaged the WhatsApp number once.
 
 = What is the daily sales summary? =
 
-One email per day, at the time you pick (default 21:00, your site timezone), with the day's paid order count (processing, completed and on-hold), total sales, and the number and total of refunds. It uses WP-Cron, so it runs whenever your site gets traffic or a real cron.
+One message per day, at the time you pick (default 21:00, your site timezone), with the day's paid order count (processing, completed and on-hold), total sales, and the number and total of refunds — sent to the same admin channels as the other alerts. It uses WP-Cron, so it runs whenever your site gets traffic or a real cron.
 
 = How do customer alerts work? =
 
-Turn on Customer alerts and choose the events — the same rules as the admin alerts: order confirmed, pending payment (which always includes the customer's pay link), order on hold, order completed, order cancelled, refund processed and failed payment (which always includes the customer's pay link). Customers are reached by email (their billing email, sent through your SMTP settings when enabled). Customer alerts by WhatsApp are a Pro feature.
+Turn on Customer alerts and choose the events — the same rules as the admin alerts: order confirmed, pending payment (which always includes the customer's pay link), order on hold, order completed, order cancelled, refund processed and failed payment (which always includes the customer's pay link). Customers are reached by email (their billing email, sent through your SMTP settings when enabled) and/or WhatsApp (their billing phone, through the same Meta app as the admin alerts). If a billing phone has no country code, the Default country code setting is added automatically. Telegram is admin-only and never messages customers.
 
 = How do abandoned cart follow-ups work? =
 
-When a signed-in customer changes their cart, or a guest types their email at checkout, the plugin saves the cart (email, phone if known, items, total). After the delay you set (default 2 hours), an hourly check sends at most one message per cart per run: first a price-drop alert if an item got cheaper, otherwise a low-stock alert if an item is nearly out of stock, otherwise a one-time reminder. Each alert type is sent at most once per cart, follow-ups stop as soon as the customer places an order, and in this free version the messages go out by email. (WhatsApp follow-ups are a Pro feature.) You can see every tracked cart under Order Alerts → Pending Carts.
+When a signed-in customer changes their cart, or a guest types their email at checkout, the plugin saves the cart (email, phone if known, items, total). After the delay you set (default 2 hours), an hourly check sends at most one message per cart per run: first a price-drop alert if an item got cheaper, otherwise a low-stock alert if an item is nearly out of stock, otherwise a one-time reminder. Each alert type is sent at most once per cart, follow-ups stop as soon as the customer places an order, and messages use the customer email/WhatsApp channels from the Customer Alerts tab. You can see every tracked cart under Order Alerts → Pending Carts.
+
+= Can I message customers on WhatsApp at any time? =
+
+WhatsApp only allows free-form text inside the 24-hour customer service window (after the customer last messaged your number). Outside that window, Meta requires an approved template message for business-initiated conversations. Plain text works inside the window and for testing.
 
 = What counts as a high-value order? =
 
-Any order whose total reaches the threshold you set, when it becomes processing, on-hold or completed. The alert is sent once per order, marked as a high-value order.
+Any order whose total reaches the threshold you set, when it becomes processing, on-hold or completed. The alert is sent once per order, marked as a high-value order, and can also go to an extra Telegram chat and an extra WhatsApp number that receive nothing else.
 
 = Which SMTP settings should I use? =
 
@@ -112,6 +133,13 @@ No. Every send is checked and wrapped so failures are only logged (when WP_DEBUG
 Yes. BundleWP Order Alerts declares compatibility with WooCommerce custom order tables (HPOS).
 
 == Changelog ==
+
+= 1.4.0 =
+* New licensing model: this one plugin again contains every feature. Email alerts stay completely free, and Telegram & WhatsApp are included in the plugin but locked until you activate a license key ($19 one-time at bundlewp.com) — no separate Pro download any more.
+* New License tab in the Order Alerts settings: enter a key and activate it (verified with the Doffl license service), see the masked key and status, and deactivate to free the key for another site. The locked Telegram and WhatsApp tabs carry the same key field and a buy button.
+* The license is re-verified automatically about once a day. A key the service definitively reports as invalid locks the channels again; if the license service cannot be reached, the channels keep their last known status.
+* Telegram / WhatsApp credentials saved while the channels are locked are preserved untouched, and settings from 1.2.0 and earlier carry over as before.
+* Readme: the Doffl license service is now documented in the External services section (what is sent, when, and links to its terms and privacy policy).
 
 = 1.3.0 =
 * Telegram and WhatsApp alerts are now part of the Pro plan (BundleWP Order Alerts Pro, $19 one-time at bundlewp.com). The Telegram and WhatsApp tabs in Settings now show a Pro panel with a link to buy it, instead of the credential forms.
