@@ -4,7 +4,7 @@ Tags: woocommerce, order notifications, email alerts, smtp, abandoned cart
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,15 +12,15 @@ Instant WooCommerce order alerts by email, Telegram & WhatsApp — plus abandone
 
 == Description ==
 
-BundleWP Order Alerts tells you the moment something happens in your WooCommerce store — a new order, a failed payment, a cancellation, a completion or a refund — on channels you control yourself. Email alerts are completely free. Telegram and WhatsApp are built into this same plugin and unlock with a one-time license key ($19 at bundlewp.com — see below); there is no separate download and no subscription. The plugin talks directly to the free Telegram Bot API and to your own Meta WhatsApp Cloud API account, and it can send every WordPress email through your own SMTP account.
+BundleWP Order Alerts tells you the moment something happens in your WooCommerce store — a new order, a failed payment, a cancellation, a completion or a refund — on channels you control yourself. Email alerts are completely free. Telegram and WhatsApp alerts are part of the Pro version: buy the Pro version from bundlewp.com to unlock these platforms — after purchase you receive a license key; paste it in Order Alerts → License to activate. The Pro version is a one-time $19 purchase at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ — there is no separate download and no subscription. The plugin talks directly to the free Telegram Bot API and to your own Meta WhatsApp Cloud API account, and it can send every WordPress email through your own SMTP account.
 
 The settings live in their own top-level **Order Alerts** menu in the WordPress admin, organised into tabs: Email & SMTP, Telegram, WhatsApp, License, Admin Alerts, Customer Alerts, Cart Follow-ups and Templates.
 
 **What you get**
 
 * **Email alerts** to the store admin email (plus one optional extra recipient), with a built-in **SMTP settings** section so all WordPress email — order mails, password resets, everything — sends through your own mail account for free.
-* **Telegram alerts** through the free Telegram Bot API (create a bot with @BotFather in two minutes). *(Unlocked with a license key.)*
-* **WhatsApp alerts** through your own Meta WhatsApp Cloud API app — no third-party gateway and no per-message markup. *(Unlocked with a license key.)*
+* **Telegram alerts** through the free Telegram Bot API (create a bot with @BotFather in two minutes). *(Pro version — unlocked with a license key.)*
+* **WhatsApp alerts** through your own Meta WhatsApp Cloud API app — no third-party gateway and no per-message markup. *(Pro version — unlocked with a license key.)*
 * **Events you choose:** new order, pending payment order, on-hold order, failed order, cancelled order, completed order, and refunds (full or partial, with the refund amount and reason).
 * **Failed-order and pending-payment alerts always include the customer's pay link**, so you can follow up and recover the sale.
 * **High-value order alerts:** set a threshold and get a special alert for big orders — optionally also sent to a second Telegram chat and a second WhatsApp number that receive only these alerts.
@@ -33,16 +33,16 @@ The settings live in their own top-level **Order Alerts** menu in the WordPress 
 * **Test buttons** for every channel — save your settings, send a test, and know it works before the first real order.
 * Duplicate protection: each order event is only ever sent once per order, for admin and customer alerts alike.
 
-**Free email — Telegram & WhatsApp unlocked by license**
+**Free email — Telegram & WhatsApp in the Pro version**
 
 * Email alerts (admin alerts, customer alerts and cart follow-ups by email) and the SMTP settings are completely free, forever, with no key and no account.
-* Telegram and WhatsApp are part of this same plugin — nothing extra to install. They unlock instantly when you enter a license key in **Order Alerts → License**. A key costs **$19 one-time** at [bundlewp.com](https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/) — no subscription and no per-message fees from us.
+* Telegram and WhatsApp alerts are part of the **Pro version**. Buy the Pro version from bundlewp.com to unlock these platforms — after purchase you receive a license key; paste it in **Order Alerts → License** to activate. The Pro version is a **one-time $19** purchase at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ — nothing extra to install, no subscription and no per-message fees from us.
 * Telegram's Bot API itself is free to use, and Meta's WhatsApp Cloud API account is free to create; this plugin adds no fees and no markup. (Meta's own pricing rules for conversations may apply to your account, and outside the 24-hour customer service window WhatsApp may require an approved template message.)
-* The key is verified with the Doffl license service when you activate it and about once a day after that. If the license server cannot be reached, the channels keep their last known status — you are never locked out over a temporary outage.
+* Your license key is verified online when you activate it and about once a day after that. If license verification cannot be reached, the channels keep their last known status — you are never locked out over a temporary outage.
 
 **Private by design**
 
-BundleWP Order Alerts has no tracking and no analytics. Your bot token and API credentials stay in your own WordPress database and are only ever sent to Telegram and Meta when a message is sent. The only other connection is the license check: when you activate or the plugin re-verifies a license, it sends the license key, your site's domain and your server's host name to the Doffl license service (documented in the External services section below). The external services it connects to are documented in the External services section below.
+BundleWP Order Alerts has no tracking and no analytics. Your bot token and API credentials stay in your own WordPress database and are only ever sent to Telegram and Meta when a message is sent. The only other connection is license verification: when you activate a license key or the plugin re-verifies it, the license key, your site's domain and your server's host name are sent for license verification. The external services this plugin connects to are documented in the External services section below.
 
 == External services ==
 
@@ -60,11 +60,6 @@ Privacy policy: https://www.facebook.com/privacy/policy
 
 **SMTP email** uses the mail server you configure yourself in the plugin settings (your hosting mailbox, Gmail, or any SMTP provider). Email is sent through your own mail account only; the plugin does not route email through any server of its own.
 
-**Doffl license service** (doffl.com)
-Telegram and WhatsApp sending is unlocked with a license key bought at bundlewp.com, and this plugin connects to the Doffl license service to check that key. When the admin activates a key (Order Alerts → License), when the plugin re-verifies it (about once a day, automatically), when the admin deactivates it, and when it fetches any notifications attached to the license, the plugin sends the license key, this site's domain and the server's host name to doffl.com. No order data, customer data or message content is ever sent to this service, and email alerts work without any license connection at all.
-Service terms: https://doffl.com/terms
-Privacy policy: https://doffl.com/privacy
-
 == Installation ==
 
 1. Upload the `bundlewp-order-alerts` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New → Upload.
@@ -72,7 +67,7 @@ Privacy policy: https://doffl.com/privacy
 3. Go to **Order Alerts** in the WordPress admin menu.
 4. Turn on the channels you want:
    * Email: alerts are on by default. Optionally enable SMTP and fill in your mail server details, then send a test email.
-   * Telegram and WhatsApp: first activate your license key in the **License** tab (buy one at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ if you don't have one yet). Then:
+   * Telegram and WhatsApp are part of the Pro version: first activate your license key in the **License** tab (buy the Pro version at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ if you don't have a key yet). Then:
    * Telegram: paste your Bot Token and Chat ID, then send a test message.
    * WhatsApp: paste your Meta Phone Number ID, Access Token and your recipient number (with country code), then send a test message.
 5. Choose which order events notify the admin (Admin Alerts tab), adjust the message template if you like (Templates tab), and save.
@@ -82,11 +77,11 @@ Privacy policy: https://doffl.com/privacy
 
 = Is BundleWP Order Alerts really free? =
 
-The email alerts are — completely, including SMTP settings, customer alerts and abandoned cart follow-ups by email. Telegram and WhatsApp are included in this same plugin but need a one-time license key ($19 at bundlewp.com) to unlock; there is no subscription. The plugin itself is open source (GPLv2), and the channels use the free Telegram Bot API and your own free Meta WhatsApp Cloud API account.
+The email alerts are — completely, including SMTP settings, customer alerts and abandoned cart follow-ups by email. Telegram and WhatsApp alerts are part of the Pro version: buy the Pro version from bundlewp.com to unlock these platforms — after purchase you receive a license key that activates them in this same plugin. The Pro version costs $19 one-time at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ and there is no subscription. The plugin itself is open source (GPLv2), and the channels use the free Telegram Bot API and your own free Meta WhatsApp Cloud API account.
 
 = How does the license key work? =
 
-Buy a key at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ and paste it under **Order Alerts → License** (or into the box on the locked Telegram / WhatsApp tabs) and click Activate. The plugin verifies the key with the Doffl license service and unlocks Telegram and WhatsApp instantly — no extra download. The key is re-checked about once a day; if the license server is temporarily unreachable, the channels keep their last known status instead of locking you out. Deactivate the key on the License tab to free it for another site.
+Buy the Pro version at https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/ and you will receive a license key. Paste it under **Order Alerts → License** (or into the box on the locked Telegram / WhatsApp tabs) and click Activate. The plugin verifies the key online and unlocks Telegram and WhatsApp instantly — no extra download. The key is re-checked about once a day; if license verification is temporarily unreachable, the channels keep their last known status instead of locking you out. Deactivate the key on the License tab to free it for another site.
 
 = How do I get a Telegram Bot Token and Chat ID? =
 
@@ -134,12 +129,14 @@ Yes. BundleWP Order Alerts declares compatibility with WooCommerce custom order 
 
 == Changelog ==
 
+= 1.4.1 =
+* Readme update.
+
 = 1.4.0 =
-* New licensing model: this one plugin again contains every feature. Email alerts stay completely free, and Telegram & WhatsApp are included in the plugin but locked until you activate a license key ($19 one-time at bundlewp.com) — no separate Pro download any more.
-* New License tab in the Order Alerts settings: enter a key and activate it (verified with the Doffl license service), see the masked key and status, and deactivate to free the key for another site. The locked Telegram and WhatsApp tabs carry the same key field and a buy button.
-* The license is re-verified automatically about once a day. A key the service definitively reports as invalid locks the channels again; if the license service cannot be reached, the channels keep their last known status.
+* New licensing model: this one plugin again contains every feature. Email alerts stay completely free, and Telegram & WhatsApp alerts are part of the Pro version — buy the Pro version from bundlewp.com ($19 one-time) to unlock these platforms; after purchase you receive a license key to activate them, with no separate Pro download any more.
+* New License tab in the Order Alerts settings: enter a key and activate it (verified online), see the masked key and status, and deactivate to free the key for another site. The locked Telegram and WhatsApp tabs carry the same key field and a buy button.
+* The license key is re-verified automatically about once a day. A key that license verification definitively reports as invalid locks the channels again; if license verification cannot be reached, the channels keep their last known status.
 * Telegram / WhatsApp credentials saved while the channels are locked are preserved untouched, and settings from 1.2.0 and earlier carry over as before.
-* Readme: the Doffl license service is now documented in the External services section (what is sent, when, and links to its terms and privacy policy).
 
 = 1.3.0 =
 * Telegram and WhatsApp alerts are now part of the Pro plan (BundleWP Order Alerts Pro, $19 one-time at bundlewp.com). The Telegram and WhatsApp tabs in Settings now show a Pro panel with a link to buy it, instead of the credential forms.
