@@ -923,6 +923,7 @@ class OrderPing_Settings {
 				submit_button();
 				?>
 			</form>
+			<?php OrderNotify_Growth::render_subscribe_box(); ?>
 		</div>
 		<?php
 	}

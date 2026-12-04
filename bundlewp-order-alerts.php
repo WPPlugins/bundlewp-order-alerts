@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BundleWP Order Alerts for WooCommerce
  * Description:       Get instant WooCommerce order alerts by email, Telegram and WhatsApp — for the admin and for customers — plus abandoned cart follow-ups and free built-in SMTP settings so WordPress email sends through your own mail account.
- * Version:           1.4.1
+ * Version:           1.5.0
  * Author:            BundleWP
  * Author URI:        https://bundlewp.com/
  * License:           GPLv2 or later
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ORDERNOTIFY_VERSION', '1.4.1' );
+define( 'ORDERNOTIFY_VERSION', '1.5.0' );
 define( 'ORDERNOTIFY_PLUGIN_FILE', __FILE__ );
 define( 'ORDERNOTIFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -159,6 +159,7 @@ register_deactivation_hook( __FILE__, 'ordernotify_deactivate' );
  */
 function ordernotify_init() {
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-license.php';
+	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-growth.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-settings.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-smtp.php';
 	require_once ORDERNOTIFY_PLUGIN_DIR . 'includes/class-ordernotify-notifier.php';
@@ -166,6 +167,9 @@ function ordernotify_init() {
 
 	// License state, daily re-verification cron and license notices.
 	OrderNotify_License::init();
+
+	// Tracked offer links, dismissible bundle notice, opt-in subscribe box.
+	OrderNotify_Growth::init();
 
 	// Settings page + Settings API + test-message AJAX handlers.
 	OrderPing_Settings::instance();

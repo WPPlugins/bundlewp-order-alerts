@@ -256,7 +256,7 @@ class OrderNotify_License {
 	/**
 	 * Where license keys are sold.
 	 */
-	const BUY_URL = 'https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/';
+	const BUY_URL = 'https://bundlewp.com/product/bundlewp-order-alerts-for-woocommerce/?utm_source=bundlewp-order-alerts&utm_medium=plugin&utm_campaign=product-links';
 
 	/**
 	 * Daily cron hook for re-verification.
